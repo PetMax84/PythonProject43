@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}О нас — Jinja2{% endblock %}
+
+{% block header_title %}О нашей команде{% endblock %}
+
+{% block content %}
+    <h2>Кто мы такие?</h2>
+    <p>Мы — команда разработчиков, влюблённых в Jinja2 и красивые шаблоны.</p>
+
+    <h3>Наш стек:</h3>
+    <ul>
+        {% for tech in technologies %}
+            <li>{{ loop.index }}. {{ tech|upper }} — {% if loop.last %}наш фаворит!{% endif %}</li>
+        {% endfor %}
+    </ul>
+
+    <p>Создано с ❤️ в {{ current_year }} году.</p>
+{% endblock %}

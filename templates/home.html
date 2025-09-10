@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Jinja2 в действии{% endblock %}
+
+{% block header_title %}Добро пожаловать!{% endblock %}
+
+{% block content %}
+    <h2>👋 Привет от Jinja2!</h2>
+    <p>Текущий год: <strong>{{ current_year }}</strong></p>
+
+    {% if user %}
+        <p>Привет, <em>{{ user.name }}</em>! Рады тебя видеть.</p>
+    {% else %}
+        <p>Пожалуйста, <a href="#">войдите</a>, чтобы увидеть персональный контент.</p>
+    {% endif %}
+
+    <h3>Наши фичи:</h3>
+    <div class="features">
+        {% for feature in features %}
+            <div class="feature">
+                <h4>{{ feature.title }}</h4>
+                <p>{{ feature.description }}</p>
+            </div>
+        {% else %}
+            <p>Фичи пока не добавлены.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
